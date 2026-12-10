@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <h2>Resources</h2>
+    <a href="{{ url_for('add_resource') }}" class="btn-edit">+ Add Resource</a>
+</div>
+
+{% if resources %}
+    {% for r in resources %}
+    <div class="note-card">
+        <h3>{{ r["title"] }}</h3>
+
+        <span class="badge">{{ "Link" if r["kind"] == "link" else "File" }}</span>
+        {% if r["subject"] %}
+            <span class="subject">{{ r["subject"] }}</span>
+        {% endif %}
+
+        <p class="resource-source">
+            {% if r["kind"] == "link" %}{{ r["url"] }}{% else %}{{ r["original_name"] }}{% endif %}
+        </p>
+        <small>{{ r["created_at"] }}</small>
+
+        <div class="actions">
+            {% if r["kind"] == "link" %}
+                <a href="{{ r['url'] }}" target="_blank" rel="noopener noreferrer" class="btn-edit">Open link</a>
+            {% else %}
+                <a href="{{ url_for('open_resource_file', resource_id=r['id']) }}" target="_blank" class="btn-edit">Open file</a>
+            {% endif %}
+
+            <form method="POST"
+                  action="{{ url_for('delete_resource', resource_id=r['id']) }}"
+                  onsubmit="return confirm('Delete this resource?');"
+                  class="inline-form">
+                <button type="submit" class="btn-delete">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    <p>No resources yet. Click "+ Add Resource" to save a link or upload a file.</p>
+{% endif %}
+{% endblock %}

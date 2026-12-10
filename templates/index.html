@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>All Notes</h2>
+
+<form method="GET" action="{{ url_for('home') }}" class="search-form">
+    <input type="text" name="q" value="{{ q }}" placeholder="Search notes...">
+
+    <select name="subject">
+        <option value="">All subjects</option>
+        {% for s in subjects %}
+            <option value="{{ s }}" {% if s == subject %}selected{% endif %}>{{ s }}</option>
+        {% endfor %}
+    </select>
+
+    {% if tag %}
+        <input type="hidden" name="tag" value="{{ tag }}">
+    {% endif %}
+
+    <button type="submit">Search</button>
+    <a href="{{ url_for('home') }}" class="cancel-link">Clear</a>
+</form>
+
+{% if all_tags %}
+<div class="tag-bar">
+    <strong>Tags:</strong>
+    {% for t in all_tags %}
+        <a href="{{ url_for('home', tag=t) }}"
+           class="tag {% if t == tag %}tag-active{% endif %}">#{{ t }}</a>
+    {% endfor %}
+</div>
+{% endif %}
+
+{% if q or subject or tag %}
+<p class="filter-info">
+    Showing {{ notes|length }} result(s)
+    {% if q %} for "<strong>{{ q }}</strong>"{% endif %}
+    {% if subject %} in subject <strong>{{ subject }}</strong>{% endif %}
+    {% if tag %} with tag <strong>#{{ tag }}</strong>{% endif %}
+</p>
+{% endif %}
+
+{% if notes %}
+    {% for note in notes %}
+    <div class="note-card">
+        <h3>{{ note["title"] }}</h3>
+        {% if note["subject"] %}
+            <span class="subject">{{ note["subject"] }}</span>
+        {% endif %}
+
+        {% if note["tags"] %}
+            {% for t in note["tags"].split(",") %}
+                <a href="{{ url_for('home', tag=t) }}" class="tag">#{{ t }}</a>
+            {% endfor %}
+        {% endif %}
+
+        <p>{{ note["content"] }}</p>
+        <small>{{ note["created_at"] }}</small>
+
+        <div class="actions">
+            <a href="{{ url_for('edit_note', note_id=note['id']) }}" class="btn-edit">Edit</a>
+
+            <form method="POST"
+                  action="{{ url_for('delete_note', note_id=note['id']) }}"
+                  onsubmit="return confirm('Delete this note?');"
+                  class="inline-form">
+                <button type="submit" class="btn-delete">Delete</button>
+            </form>
+        </div>
+    </div>
+    {% endfor %}
+{% else %}
+    {% if q or subject or tag %}
+        <p>No notes match your search.</p>
+    {% else %}
+        <p>No notes yet. Click "Add Note" to create your first one.</p>
+    {% endif %}
+{% endif %}
+{% endblock %}

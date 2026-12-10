@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Create an Account</h2>
+
+<form method="POST">
+    <label for="name">Name</label>
+    <input type="text" id="name" name="name" required>
+
+    <label for="email">Email</label>
+    <input type="email" id="email" name="email" required>
+
+    <label for="password">Password (at least 8 characters)</label>
+    <input type="password" id="password" name="password" class="pw-field" required>
+
+    <label for="confirm">Confirm password</label>
+    <input type="password" id="confirm" name="confirm" class="pw-field" required>
+
+    <div class="show-password-row">
+        <input type="checkbox" id="show-password" class="show-password">
+        <label for="show-password">Show passwords</label>
+    </div>
+
+    <button type="submit">Register</button>
+</form>
+
+<p class="form-note">Already have an account? <a href="{{ url_for('login') }}">Log in</a></p>
+{% endblock %}

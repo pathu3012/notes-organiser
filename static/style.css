@@ -1,0 +1,376 @@
+body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background: #f5f7fa;
+    color: #222;
+}
+
+nav {
+    background: #2c5282;
+    color: white;
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+nav h1 {
+    margin: 0;
+    font-size: 22px;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin-left: 20px;
+}
+
+nav a:hover {
+    text-decoration: underline;
+}
+
+main {
+    max-width: 800px;
+    margin: 30px auto;
+    padding: 0 20px;
+}
+
+.note-card {
+    background: white;
+    padding: 15px 20px;
+    margin-bottom: 15px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+.note-card h3 {
+    margin: 0 0 8px 0;
+}
+
+.subject {
+    background: #bee3f8;
+    color: #2c5282;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+}
+
+.note-card small {
+    color: #777;
+}
+
+form {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+}
+
+label {
+    display: block;
+    margin: 12px 0 5px;
+    font-weight: bold;
+}
+
+input, textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    box-sizing: border-box;
+}
+
+button {
+    margin-top: 15px;
+    padding: 10px 20px;
+    background: #2c5282;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #2a4365;
+}
+.actions {
+    margin-top: 12px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.btn-edit {
+    background: #2f855a;
+    color: white;
+    padding: 6px 14px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.btn-edit:hover {
+    background: #276749;
+}
+
+.inline-form {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    margin: 0;
+}
+
+.btn-delete {
+    background: #c53030;
+    margin: 0;
+    padding: 6px 14px;
+    font-size: 14px;
+}
+
+.btn-delete:hover {
+    background: #9b2c2c;
+}
+
+.cancel-link {
+    margin-left: 15px;
+    color: #555;
+}
+.search-form {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
+}
+
+.search-form input[type="text"] {
+    flex: 1;
+    min-width: 180px;
+    width: auto;
+}
+
+.search-form select {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 15px;
+    background: white;
+}
+
+.search-form button {
+    margin-top: 0;
+}
+
+.tag-bar {
+    margin-bottom: 15px;
+}
+
+.tag {
+    display: inline-block;
+    background: #edf2f7;
+    color: #4a5568;
+    padding: 2px 9px;
+    border-radius: 12px;
+    font-size: 13px;
+    text-decoration: none;
+    margin: 2px 3px 2px 0;
+}
+
+.tag:hover {
+    background: #cbd5e0;
+}
+
+.tag-active {
+    background: #2c5282;
+    color: white;
+}
+
+.filter-info {
+    color: #555;
+    font-size: 14px;
+}
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.nav-user {
+    margin-left: 20px;
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+.nav-form {
+    background: none;
+    padding: 0;
+    box-shadow: none;
+    margin: 0 0 0 15px;
+}
+
+.btn-logout {
+    margin: 0;
+    padding: 5px 12px;
+    font-size: 14px;
+    background: transparent;
+    border: 1px solid white;
+}
+
+.btn-logout:hover {
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.flash {
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 15px;
+    font-size: 15px;
+}
+
+.flash-success {
+    background: #c6f6d5;
+    color: #22543d;
+}
+
+.flash-error {
+    background: #fed7d7;
+    color: #742a2a;
+}
+
+.form-note {
+    margin-top: 15px;
+    color: #555;
+}
+.show-password-row {
+    margin-top: 12px;
+    display: flex;
+    align-items: center;
+}
+
+.show-password-row input {
+    width: auto;
+    margin: 0 8px 0 0;
+}
+
+.show-password-row label {
+    display: inline;
+    margin: 0;
+    font-weight: normal;
+    cursor: pointer;
+}
+
+.page-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.page-header h2 {
+    margin: 0;
+}
+
+.badge {
+    background: #fefcbf;
+    color: #744210;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-size: 13px;
+    margin-right: 4px;
+}
+
+.resource-source {
+    color: #555;
+    word-break: break-all;
+    font-size: 14px;
+}
+/* ---------- Dark mode (follows your computer's or phone's theme) ---------- */
+@media (prefers-color-scheme: dark) {
+    body {
+        background: #1a202c;
+        color: #e2e8f0;
+    }
+
+    .note-card,
+    form {
+        background: #2d3748;
+        box-shadow: none;
+    }
+
+    input,
+    textarea,
+    select,
+    .search-form select {
+        background: #1a202c;
+        color: #e2e8f0;
+        border-color: #4a5568;
+    }
+
+    .subject {
+        background: #2c5282;
+        color: #bee3f8;
+    }
+
+    .tag {
+        background: #4a5568;
+        color: #e2e8f0;
+    }
+
+    .tag:hover {
+        background: #718096;
+    }
+
+    .tag-active {
+        background: #3182ce;
+        color: white;
+    }
+
+    .badge {
+        background: #744210;
+        color: #fefcbf;
+    }
+
+    .note-card small,
+    .filter-info,
+    .form-note,
+    .resource-source,
+    .cancel-link {
+        color: #a0aec0;
+    }
+
+    .form-note a {
+        color: #90cdf4;
+    }
+}
+
+/* ---------- Phone layout ---------- */
+@media (max-width: 600px) {
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        gap: 12px;
+    }
+
+    .nav-links a,
+    .nav-user,
+    .nav-form {
+        margin-left: 0;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    main {
+        margin: 20px auto;
+    }
+}

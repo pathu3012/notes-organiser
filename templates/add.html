@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add a New Note</h2>
+
+<form method="POST">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" required>
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" placeholder="e.g. Python, DBMS, Maths">
+
+    <label for="tags">Tags (separate with commas)</label>
+    <input type="text" id="tags" name="tags" placeholder="e.g. flask, exam, important">
+
+    <label for="content">Note</label>
+    <textarea id="content" name="content" rows="8"></textarea>
+
+    <button type="submit">Save Note</button>
+</form>
+{% endblock %}

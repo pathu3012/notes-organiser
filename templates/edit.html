@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Edit Note</h2>
+
+<form method="POST">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title" value="{{ note['title'] }}" required>
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject" value="{{ note['subject'] or '' }}">
+
+    <label for="tags">Tags (separate with commas)</label>
+    <input type="text" id="tags" name="tags"
+           value="{{ (note['tags'] or '').replace(',', ', ') }}">
+
+    <label for="content">Note</label>
+    <textarea id="content" name="content" rows="8">{{ note['content'] or '' }}</textarea>
+
+    <button type="submit">Update Note</button>
+    <a href="{{ url_for('home') }}" class="cancel-link">Cancel</a>
+</form>
+{% endblock %}

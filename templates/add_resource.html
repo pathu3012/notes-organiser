@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block content %}
+<h2>Add a Resource</h2>
+
+<form method="POST" enctype="multipart/form-data">
+    <label for="title">Title</label>
+    <input type="text" id="title" name="title"
+           value="{{ request.form.get('title', '') }}" required>
+
+    <label for="subject">Subject</label>
+    <input type="text" id="subject" name="subject"
+           value="{{ request.form.get('subject', '') }}"
+           placeholder="e.g. Python, DBMS, Maths">
+
+    <label for="url">Link (website, YouTube, article...)</label>
+    <input type="text" id="url" name="url"
+           value="{{ request.form.get('url', '') }}"
+           placeholder="https://example.com">
+
+    <p class="form-note">Fill in a link <strong>or</strong> choose a file below, not both.</p>
+
+    <label for="file">File (PDF, image, TXT, Word, PowerPoint, up to 10 MB)</label>
+    <input type="file" id="file" name="file">
+
+    <button type="submit">Save Resource</button>
+    <a href="{{ url_for('resources') }}" class="cancel-link">Cancel</a>
+</form>
+{% endblock %}
